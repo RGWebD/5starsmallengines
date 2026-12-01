@@ -6,7 +6,7 @@ const $=(s,c=d)=>c.querySelector(s),$$=(s,c=d)=>[...c.querySelectorAll(s)];
 if(RM)root.classList.add('rm');
 
 /* live open / closed badge, America/New_York. Tue–Fri 9–6, Sat 9–2, Sun & Mon closed.
-   Holidays from the Google listing: Thanksgiving + Black Friday 2026 show "hours might differ". */
+   Holidays: Thanksgiving + Black Friday 2026, hours may vary. */
 const HRS={2:[540,1080],3:[540,1080],4:[540,1080],5:[540,1080],6:[540,840]};
 const UNK={'2026-11-26':1,'2026-11-27':1};
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -14,7 +14,7 @@ function ny(){const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_Yor
 const fmt=m=>{const h=Math.floor(m/60),mm=m%60;return (h%12||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h<12?' AM':' PM')};
 function nextOpen(day,min){for(let k=0;k<8;k++){const dd=(day+k)%7,h=HRS[dd];if(!h)continue;if(k===0&&min>=h[0])continue;return (k===0?'today':k===1?'tomorrow':DN[dd])+' '+fmt(h[0])}return''}
 function status(){const n=ny(),h=HRS[n.day];let cls,t;
- if(UNK[n.ymd]){cls='unk';t='Holiday · hours might differ, call first'}
+ if(UNK[n.ymd]){cls='unk';t='Holiday · hours may vary, call first'}
  else if(h&&n.min>=h[0]&&n.min<h[1]){cls='open';t='Open now · until '+fmt(h[1])}
  else{cls='closed';t='Closed · opens '+nextOpen(n.day,n.min)}
  $$('[data-status]').forEach(el=>{el.classList.remove('open','closed','unk');el.classList.add(cls);const s=$('span',el)||el;s.textContent=t});

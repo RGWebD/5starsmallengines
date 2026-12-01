@@ -28,7 +28,7 @@ shutil.copy(GEN/'assets/brand/favicon.ico',OUT/'favicon.ico'); shutil.copy(GEN/'
 shutil.copy(GEN/'src/styles.css',A/'styles.css'); shutil.copy(GEN/'src/script.js',A/'script.js')
 # keep the generator code in the repo (no images) so the site can be rebuilt
 G=OUT/'generator'; G.mkdir(); (G/'src').mkdir()
-for f in ['build.py','process.py','qa.py','shots.py']:
+for f in ['build.py','process.py','qa.py','shots.py','qa_labels.py']:
     if (GEN/f).exists(): shutil.copy(GEN/f,G/f)
 for f in ['styles.css','script.js']: shutil.copy(GEN/'src'/f,G/'src'/f)
 # OG image: hero photo + logo
@@ -202,7 +202,7 @@ def page(f,title,desc,body,ld,home=False):
 <meta name="geo.region" content="US-GA"><meta name="geo.placename" content="Lizella"><meta name="geo.position" content="32.8052674;-83.8162097">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=Saira+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css">{lds}</head><body>{loader}{GDEF}{header(f)}<main id="main">{body}</main>{footer()}<script src="assets/script.js" defer></script></body></html>'''
+<link rel="stylesheet" href="assets/styles.css">{lds}<script src="https://cosmiccallers.lovable.app/demo-track.js" data-demo="5starsmallengines" defer></script></head><body>{loader}{GDEF}{header(f)}<main id="main">{body}</main>{footer()}<script src="assets/script.js" defer></script></body></html>'''
 
 # ================= HOME =================
 SV=[ # id, title, short, photo (home card)
@@ -229,8 +229,8 @@ home=f'''<section class="hero"><div class="bg">{pic("g05",PH["g05"],sizes="100vw
 <div class="marq" aria-hidden="true"><div class="track">{marq}{marq}</div></div>
 <section class="sec"><div class="wrap"><div class="shead"><div><p class="kicker">What we do</p><h2><span class="slant">Every job, <span class="red">done right</span></span></h2></div><p>From a carb that won’t idle to a full engine build and a dyno-tuned finish, the whole job happens under one roof on Eisenhower Pkwy.</p></div>
 <div class="scards">{cards}</div><p style="margin-top:30px"><a class="btn ghost mag" href="services.html"><span>All services</span>{IC["arrow"]}</a></p></div></section>
-<section class="sec carbon" style="padding-block:clamp(70px,8vw,110px)"><div class="wrap"><div class="shead"><div><p class="kicker">By the numbers</p><h2><span class="slant">The <span class="chrome">readout</span></span></h2></div><p>Straight from their Google Business Profile and their customers’ own reviews.</p></div>
-<div class="gauges">{gauge(4.9,5,1,"Google rating","Out of 5 stars")}{gauge(169,200,0,"Google reviews","And counting")}{gauge(161,169,0,"Five-star reviews","Of 169 on Google")}{gauge(4,5,0,"Hours some riders drive","To get here, per reviews","hrs")}</div></div></section>
+<section class="sec carbon" style="padding-block:clamp(70px,8vw,110px)"><div class="wrap"><div class="shead"><div><p class="kicker">By the numbers</p><h2><span class="slant">The <span class="chrome">readout</span></span></h2></div><p>The numbers behind the shop.</p></div>
+<div class="gauges">{gauge(4.9,5,1,"Google rating","Out of 5 stars")}{gauge(169,200,0,"Google reviews","And counting")}{gauge(161,169,0,"Five-star reviews","Of 169 reviews")}{gauge(4,5,0,"Hours some riders drive","To get here","hrs")}</div></div></section>
 <section class="sec"><div class="wrap split"><div class="collage" data-r="left"><div class="pframe a">{pic("g14",PH["g14"])}</div><div class="pframe b">{pic("g18",PH["g18"],sizes="(max-width:900px) 50vw, 25vw")}</div>
 <svg class="stamp" viewBox="0 0 150 150" aria-hidden="true"><defs><path id="circ" d="M75 75 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs><circle cx="75" cy="75" r="74" fill="#e3141f"/><text><textPath href="#circ" textLength="360">SERVICE · PARTS · SALES · LIZELLA GA ·</textPath></text></svg></div>
 <div data-r="right"><p class="kicker">Why riders come here</p><h2><span class="slant">Worth the <span class="red">drive</span></span></h2><p class="lead">The reviews say it again and again: Mitch and the crew fix it right the first time, explain what they find and get you back out riding.</p>
@@ -240,7 +240,7 @@ home=f'''<section class="hero"><div class="bg">{pic("g05",PH["g05"],sizes="100vw
 <li><span class="ic">{IC["road"]}</span><div><b>Riders tow in from hours away</b><span>Reviewers mention 3- and 4-hour drives for a tune.</span></div></li></ul>
 <a class="btn mag" href="shop.html"><span>See the shop</span>{IC["arrow"]}</a></div></div></section>
 <div style="overflow:hidden;padding:14px 0"><div class="marq red" aria-hidden="true"><div class="track">{"".join(f"<span>{w}</span>" for w in ["Unparalleled performance","Service","Parts","Sales","Dyno tuned"]*2)}{"".join(f"<span>{w}</span>" for w in ["Unparalleled performance","Service","Parts","Sales","Dyno tuned"]*2)}</div></div></div>
-<section class="sec rv"><div class="q-big" aria-hidden="true">“</div><div class="wrap"><div class="shead"><div><p class="kicker">Five-star reviews</p><h2><span class="slant">Riders <span class="red">say it</span> best</span></h2></div><p>{stars(RATING)} <b>{RATING}</b> from {COUNT} Google reviews. Quoted word for word.</p></div>
+<section class="sec rv"><div class="q-big" aria-hidden="true">“</div><div class="wrap"><div class="shead"><div><p class="kicker">Five-star reviews</p><h2><span class="slant">Riders <span class="red">say it</span> best</span></h2></div><p>{stars(RATING)} <b>{RATING}</b> from {COUNT} Google reviews.</p></div>
 <div class="rcar" aria-roledescription="carousel" aria-label="Customer reviews"><div class="rcar-vp"><div class="rcar-track">{slides}</div></div>
 <div class="rctl"><button class="ar pv" type="button" aria-label="Previous review">{IC["left"]}</button><button class="ar nx" type="button" aria-label="Next review">{IC["right"]}</button><div class="rdots"></div><a class="btn ghost" style="margin-left:auto" href="reviews.html"><span>All reviews</span>{IC["arrow"]}</a></div></div></div></section>
 <section class="sec" style="padding-top:20px"><div class="wrap"><div class="teasers stagger">
@@ -253,7 +253,7 @@ home=f'''<section class="hero"><div class="bg">{pic("g05",PH["g05"],sizes="100vw
 SVC=[
 ('rebuilds','Engine rebuilds','g22','When an engine is tired, knocking or blown, the shop tears it down, measures it and builds it back up: top ends, bottom ends and complete overhauls for quads, bikes and small engines.',['Engine overhauls','Top & bottom ends','Cylinder & head work','Measured, not guessed'],None),
 ('carbs','Carburetor work','g30','Hard starts, rough idle and a machine that won’t pull clean usually trace back to fuel. Carburetor rebuilds, cleaning and jetting are everyday work here.',['Carb rebuilds','Cleaning & jetting','Idle & starting issues','Small engines too'],'trsvis'),
-('tune-ups','Tune-ups & service','g10','Oil, filters, plugs and a once-over that catches small problems before they turn into big ones. Oil changes are listed right on their Google profile.',['Oil changes','Filters & plugs','Preventative maintenance','Seasonal service'],'angie'),
+('tune-ups','Tune-ups & service','g10','Oil, filters, plugs and a once-over that catches small problems before they turn into big ones. Oil changes included.',['Oil changes','Filters & plugs','Preventative maintenance','Seasonal service'],'angie'),
 ('diagnosis','Electrical & bog diagnosis','g26','An intermittent bog or an electrical fault that comes and goes is the kind of problem other shops throw parts at. Here it gets diagnosed, explained and fixed.',['Intermittent bog diagnosis','Electrical troubleshooting','No-start problems','Clear explanations'],'corey'),
 ('dyno','In-house dyno tuning','g23','A Dynojet dyno lives in its own cell in the shop, so tuning is measured on the rollers instead of guessed on the road. Customers tow race quads in from hours away for it.',['Dyno tuning','Quad & bike tuning','Before & after pulls','Race quads welcome'],'dominque'),
 ('performance','Fuel programmers & exhaust','g32','Adding a pipe or a fuel programmer only pays off when the tune matches. The shop installs the parts and dials them in on the dyno in the same visit.',['Fuel programmer installs','Exhaust installs','Power Commander tuning','Pipe + tune packages'],'brenton'),
@@ -263,20 +263,20 @@ svc_html=''.join(f'''<article class="svc" id="{i}"><div class="pframe" data-r="{
 {f'<blockquote>“{rtext(q)}”<cite>{e(REV[q][0])} · Google review</cite></blockquote>' if q else ''}
 {f'<p style="margin-top:22px"><a class="btn mag" href="dyno.html"><span>More on dyno tuning</span>{IC["arrow"]}</a></p>' if i=="dyno" else ''}</div></article>''' for n,(i,t,img,p,li,q) in enumerate(SVC))
 MS=[ # machine selector: label, title, bullets, source note
-('atv','ATVs & quads','ATVs & quads',['Repair, service and tune-ups','Engine rebuilds and carb work','Pipes, programmers and dyno tuning','Sport and race quads welcome'],'ATV repair is their primary Google category.'),
-('moto','Motorcycles','Motorcycles & dirt bikes',['Service and repair','Carburetor work and tuning','Dyno tuning','Diagnosis of bogs and electrical faults'],'Listed as a Motorcycle Repair Shop on Facebook.'),
-('sxs','Side-by-sides','Side-by-sides',['Repair and service','Tuning'],'“ATV, Motorcycle, SXS Repair+Service+Tuning” from their Facebook bio.'),
-('jet','Jet skis','Jet skis',['Service and repair'],'Jet ski is on the shop sign, and reviewers mention jet ski work.'),
-('golf','Golf carts','Golf carts',['Service and repair'],'Reviewers mention golf cart repairs.'),
-('mower','Mowers','Mowers & small engines',['Small-engine repair','Carb cleaning and tune-ups','Engines like Briggs & Stratton, Kohler and Kawasaki'],'As listed on their GreenPal profile.'),
-('hand','Handhelds','Handheld equipment',['Trimmers, blowers and saws','Brands like Stihl and Echo'],'As listed on their GreenPal profile.'),
+('atv','ATVs & quads','ATVs & quads',['Repair, service and tune-ups','Engine rebuilds and carb work','Pipes, programmers and dyno tuning','Sport and race quads welcome'],'ATVs are our bread and butter.'),
+('moto','Motorcycles','Motorcycles & dirt bikes',['Service and repair','Carburetor work and tuning','Dyno tuning','Diagnosis of bogs and electrical faults'],'Street, trail and dirt bikes.'),
+('sxs','Side-by-sides','Side-by-sides',['Repair and service','Tuning'],'Repair, service and tuning for SXS machines.'),
+('jet','Jet skis','Jet skis',['Service and repair'],'Get your ski ready before the season.'),
+('golf','Golf carts','Golf carts',['Service and repair'],'Gas carts back on the path.'),
+('mower','Mowers','Mowers & small engines',['Small-engine repair','Carb cleaning and tune-ups','Engines like Briggs & Stratton, Kohler and Kawasaki'],'Lawn equipment, big and small.'),
+('hand','Handhelds','Handheld equipment',['Trimmers, blowers and saws','Brands like Stihl and Echo'],'Trimmers, blowers and saws running right.'),
 ]
 degs=[-100,-66,-33,0,33,66,100]
 tabs=''.join(f'<button type="button" role="tab" id="t-{k}" aria-controls="p-{k}" aria-selected="{"true" if n==0 else "false"}" data-deg="{degs[n]}">{lab}</button>' for n,(k,lab,*_) in enumerate(MS))
 panels=''.join(f'<div class="mpanel" role="tabpanel" id="p-{k}" aria-labelledby="t-{k}"{" hidden" if n else ""}><h3><span class="slant">{t}</span></h3><ul>{"".join(f"<li>{x}</li>" for x in li)}</ul><p class="srcn">{src}</p></div>' for n,(k,lab,t,li,src) in enumerate(MS))
 STEPS=[('Call or roll in','Call (478) 808-3415 or bring the machine by during shop hours, Tuesday to Saturday.'),
 ('Diagnosis','The problem gets tracked down properly, so you are not paying for part after part.'),
-('A straight answer','You hear what is wrong and what it takes. As their GreenPal listing puts it: “If it’s fixable, I’ll get it running; if it’s not worth the money to fix, I’ll tell you straight.”'),
+('A straight answer','You hear what is wrong and what it takes. If it’s fixable, we’ll get it running; if it’s not worth the money to fix, we’ll tell you straight.'),
 ('The work','Repair, rebuild or performance parts, with dyno time when the job calls for it.'),
 ('Ride out','Pick it up running right, with tips to keep it that way.')]
 tl='<div class="tl"><svg class="line" aria-hidden="true"><line class="base" x1="3" y1="0" x2="3" y2="100"/><line class="draw" x1="3" y1="0" x2="3" y2="100"/></svg>'+''.join(f'<div class="step" data-n="{n+1}"><h3>{t}</h3><p>{p}</p></div>' for n,(t,p) in enumerate(STEPS))+'</div>'
@@ -323,10 +323,10 @@ gal=''.join(gitem(n,c) for n,c in GAL)
 fil=''.join(f'<button type="button" aria-pressed="{"true" if k=="all" else "false"}" data-f="{k}">{l}</button>' for k,l in [('all','All'),('builds','Custom builds'),('engines','Engine work'),('dyno','Dyno'),('machines','Machines')])
 shop=f'''{phero("shop.html","The shop","Service. Parts. <span class='red'>Sales.</span>","A clean, well-stocked shop on Eisenhower Pkwy in Lizella with a showroom, parts counter, tool wall and its own dyno cell.","g14","g09")}
 <section class="sec"><div class="wrap"><div class="shead"><div><p class="kicker">Inside 5 Star</p><h2><span class="slant">Clean shop. <span class="red">Serious work.</span></span></h2></div><p>“Finding a good clean shop is very hard to find. These guys are your answer.” Brenton field, Google review</p></div>
-<div class="bento stagger"><div class="pframe w2 h2">{pic("g01",PH["g01"])}</div><div class="card red"><b>Buy · Sell · Trade</b><span>Straight from their Facebook bio. Call to ask what’s on the floor.</span></div><div class="pframe">{pic("g18",PH["g18"],sizes="(max-width:900px) 50vw, 25vw")}</div>
+<div class="bento stagger"><div class="pframe w2 h2">{pic("g01",PH["g01"])}</div><div class="card red"><b>Buy · Sell · Trade</b><span>Call to ask what’s on the floor.</span></div><div class="pframe">{pic("g18",PH["g18"],sizes="(max-width:900px) 50vw, 25vw")}</div>
 <div class="pframe">{pic("g25",PH["g25"],sizes="(max-width:900px) 50vw, 25vw")}</div><div class="card"><b>Easy to get in</b><span>Wheelchair-accessible entrance and parking, plus a restroom on site.</span></div>
 <div class="pframe w2">{pic("g26",PH["g26"])}</div><div class="card"><b>Pay your way</b><span>Credit, debit and NFC mobile payments accepted.</span></div><a class="card red" href="dyno.html" style="text-decoration:none"><b>Own dyno cell →</b><span>Tuning happens in-house. Take the dyno tour.</span></a></div></div></section>
-<section class="sec carbon" style="padding-inline:0"><div class="wrap"><div class="shead"><div><p class="kicker">Gallery</p><h2><span class="slant">Out of the <span class="red">shop</span></span></h2></div><p>Builds, engines and dyno days, all from the shop’s own Google and Facebook photos. Drag or swipe, tap to enlarge.</p></div>
+<section class="sec carbon" style="padding-inline:0"><div class="wrap"><div class="shead"><div><p class="kicker">Gallery</p><h2><span class="slant">Out of the <span class="red">shop</span></span></h2></div><p>Builds, engines and dyno days, straight from the shop floor. Drag or swipe, tap to enlarge.</p></div>
 <div class="gfil" data-for="gtrack" role="group" aria-label="Filter photos">{fil}</div></div><div class="gal-track" id="gtrack">{gal}</div></section>
 <div class="tlb" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x1" type="button" aria-label="Close">{IC["x"]}</button><button class="pv" type="button" aria-label="Previous photo">{IC["left"]}</button><figure><img alt=""><figcaption></figcaption></figure><button class="nx" type="button" aria-label="Next photo">{IC["right"]}</button></div>
 {cta_band("Come see the shop.","8094 Eisenhower Pkwy in Lizella. Open Tuesday to Friday 9 to 6, Saturday 9 to 2.",None,"Service Parts Sales")}'''
@@ -337,19 +337,19 @@ bars=''.join(f'<div class="row"><span>{s}★</span><div class="bar"><i style="--
 CHIPS=['dyno tuning','small engine repair','intermittent bog diagnosis','quad tuning','bike tuning','reliable staff','quality parts','easy process','cleanliness','workmanship']
 allrev=['morgan','corey','dominque','brandon','trsvis','rayy','brenton','angie']
 rcards=''.join(f'<article class="rcard" data-r>{stars(5)}<p>“{rtext(k)}”</p><footer><b>{e(REV[k][0])}</b>Google review · {REV[k][1]}</footer></article>' for k in allrev)
-reviews=f'''{phero("reviews.html","Reviews",f"{RATING} stars. <span class='red'>{COUNT} reviews.</span>","What riders say about 5 Star Small Engines on Google, with five-star reviews quoted word for word.","g17","g29",f'<a class="btn mag" href="{GREV}" target="_blank" rel="noopener">{IC["g"]}<span>Read them on Google</span></a>{btn_call("ghost")}')}
+reviews=f'''{phero("reviews.html","Reviews",f"{RATING} stars. <span class='red'>{COUNT} reviews.</span>","What riders say about 5 Star Small Engines.","g17","g29",f'<a class="btn mag" href="{GREV}" target="_blank" rel="noopener">{IC["g"]}<span>See all on Google</span></a>{btn_call("ghost")}')}
 <section class="sec" style="padding-top:40px"><div class="wrap"><div class="rsum" data-r><div><div class="big">{RATING}</div>{stars(RATING)}<p class="muted" style="margin:0">{COUNT} Google reviews · 161 of them five stars</p></div>
-<div><div class="bars">{bars}</div><div class="chips" aria-label="What reviewers mention most">{"".join(f"<span>{c}</span>" for c in CHIPS)}</div><p class="muted" style="font-size:13px;margin:14px 0 0">Rating, counts and review topics as shown on the Google Business Profile, November 2026.</p></div></div></div></section>
-<section class="sec" style="padding-top:0"><div class="wrap"><div class="shead"><div><p class="kicker">In their words</p><h2><span class="slant">Straight from <span class="red">Google</span></span></h2></div><p>Every review below is a five-star Google review, copied exactly as written.</p></div><div class="rgrid">{rcards}</div></div></section>
+<div><div class="bars">{bars}</div><div class="chips" aria-label="What reviewers mention most">{"".join(f"<span>{c}</span>" for c in CHIPS)}</div></div></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="shead"><div><p class="kicker">In their words</p><h2><span class="slant">Five-star <span class="red">rides</span></span></h2></div><p>What riders say after a visit to the shop.</p></div><div class="rgrid">{rcards}</div></div></section>
 {cta_band("Join the five-star crowd.","Get your machine on the schedule and see what the reviews are talking about.","g19")}'''
 
 # ================= VISIT =================
 FAQ=[('What do you work on?','ATVs and quads, motorcycles and dirt bikes, side-by-sides, jet skis, golf carts, mowers and handheld equipment like trimmers and blowers.'),
 ('Do you do dyno tuning?','Yes. The shop has its own Dynojet dyno in-house for tuning quads and bikes, including fuel programmer and exhaust setups. Customers drive in from 3 to 4 hours away for it.'),
-('What are your hours?','Tuesday to Friday 9 AM to 6 PM and Saturday 9 AM to 2 PM. Closed Sunday and Monday. Holiday hours, such as Thanksgiving and Black Friday, might differ, so call ahead.'),
+('What are your hours?','Tuesday to Friday 9 AM to 6 PM and Saturday 9 AM to 2 PM. Closed Sunday and Monday. Holiday hours may vary, so call ahead.'),
 ('Where are you located?','8094 Eisenhower Pkwy, Lizella, GA 31052, just outside Macon.'),
 ('How much does a repair cost?','It depends on the machine and the problem. Call (478) 808-3415 to describe what is going on and ask about pricing.'),
-('Do you sell machines or parts?','The shop sign reads Service · Parts · Sales, and their Facebook bio says Buy + Sell + Trade. Call to ask what is in stock.'),
+('Do you sell machines or parts?','Yes. We do service, parts and sales, and we buy, sell and trade. Call to ask what is in stock.'),
 ('What payments do you take?','Credit cards, debit cards and NFC mobile payments.'),
 ('Is the shop accessible?','Yes. There is a wheelchair-accessible entrance and parking, and a restroom on site.')]
 faq_html=''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in FAQ)
@@ -359,7 +359,7 @@ needs=''.join(f'<option>{m}</option>' for m in ['Repair / diagnosis','Tune-up / 
 visit=f'''{phero("visit.html","Visit the shop","Find us in <span class='red'>Lizella</span>","8094 Eisenhower Pkwy, Lizella, GA 31052, just outside Macon. Call ahead, roll in, or send a service request.","g25","g09",f'{btn_call()}<a class="btn ghost" href="{DIR}" target="_blank" rel="noopener">{IC["pin"]}<span>Get directions</span></a>')}
 <section class="sec" style="padding-top:40px"><div class="wrap visit"><div class="vcard" data-r><p class="kicker">Call the shop</p><a class="bigphone chrome" href="{TEL}">{PHONE}</a>
 <p class="status" data-status style="font:600 15px var(--hud)"><span>Checking hours…</span></p>{hours_tbl()}
-<p class="note">Thanksgiving (Thu, Nov 26) and Black Friday (Fri, Nov 27): Google lists 9 AM to 6 PM but says hours might differ. Call before you head over.</p>
+<p class="note">Holiday hours may vary. Call before you head over.</p>
 <p style="margin:18px 0 0"><b>Address</b><br><a href="{DIR}" target="_blank" rel="noopener">{ADDR}</a></p><p><b>Email</b><br><a href="mailto:{EMAIL}">{EMAIL}</a></p><p style="margin:0"><b>Follow</b><br><a href="{FB}" target="_blank" rel="noopener">Facebook</a> · <a href="{GMAPS}" target="_blank" rel="noopener">Google Maps</a></p></div>
 <div class="mapf" data-r><iframe title="Map to 5 Star Small Engines, 8094 Eisenhower Pkwy, Lizella GA" src="{MAPEMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>
 <section class="sec carbon" id="request"><div class="wrap split"><div><p class="kicker">Service request</p><h2><span class="slant">Tell us what it’s <span class="red">doing</span></span></h2><p class="lead">Fill this in and it opens a ready-to-send email to the shop at {EMAIL}. Nothing is sent until you hit send in your own email app. For anything urgent, just call.</p>{btn_call("ghost")}</div>
@@ -374,7 +374,7 @@ PAGES=[
 ('services.html','Services | Engine Rebuilds, Carb Work, Tune-ups & Diagnosis | 5 Star Small Engines','Engine rebuilds, carburetor work, tune-ups, electrical and bog diagnosis, dyno tuning, fuel programmers and exhaust for ATVs, bikes, jet skis, golf carts and mowers in Lizella, GA.',services,[biz({"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":t,"description":p}} for i,t,img,p,li,q in SVC]}}),crumbs_ld('Services','services.html')],False),
 ('dyno.html','Dyno Tuning in Lizella, GA (Macon Area) | 5 Star Small Engines','In-house Dynojet dyno tuning for ATVs, race quads and motorcycles near Macon, GA. Pipe, fuel programmer and tune in one visit. Riders drive 3–4 hours for it.',dyno,[biz(),crumbs_ld('Dyno Tuning','dyno.html'),{"@context":"https://schema.org","@type":"Service","name":"Dyno tuning","serviceType":"ATV and motorcycle dyno tuning","provider":{"@id":BASE+"#business"},"areaServed":"Middle Georgia"}],False),
 ('shop.html','The Shop & Gallery | Service, Parts, Sales | 5 Star Small Engines, Lizella GA','Inside 5 Star Small Engines in Lizella, GA: showroom, parts counter, tool wall, dyno cell and a gallery of custom trikes, quads and engine builds.',shop,[biz(),crumbs_ld('The Shop','shop.html')],False),
-('reviews.html',f'Reviews | {RATING} Stars from {COUNT} Google Reviews | 5 Star Small Engines','5 Star Small Engines in Lizella, GA is rated 4.9 stars from 169 Google reviews. Read five-star reviews from ATV, motorcycle and dyno tuning customers, word for word.',reviews,[biz(reviews_ld(allrev)),crumbs_ld('Reviews','reviews.html')],False),
+('reviews.html',f'Reviews | {RATING} Stars from {COUNT} Google Reviews | 5 Star Small Engines','5 Star Small Engines in Lizella, GA is rated 4.9 stars from 169 Google reviews. Read five-star reviews from ATV, motorcycle and dyno tuning customers.',reviews,[biz(reviews_ld(allrev)),crumbs_ld('Reviews','reviews.html')],False),
 ('visit.html','Visit | Hours, Directions & Service Requests | 5 Star Small Engines, Lizella GA','5 Star Small Engines: 8094 Eisenhower Pkwy, Lizella, GA 31052. Call (478) 808-3415. Open Tue–Fri 9–6, Sat 9–2. Map, hours, FAQ and service request form.',visit,[biz(),crumbs_ld('Visit','visit.html'),faq_ld],False),
 ]
 for f,t,dsc,b,ld,hm in PAGES: (OUT/f).write_text(page(f,t,dsc,b,ld,hm))
@@ -391,14 +391,14 @@ p404=p404.replace('src="assets/',f'src="/{REPO}/assets/').replace('href="assets/
 > ATV, motorcycle, side-by-side, jet ski, golf cart, mower and handheld small-engine repair shop with an in-house Dynojet dyno, at {ADDR} (just outside Macon, Georgia). Phone {PHONE}. Email {EMAIL}. Open Tuesday–Friday 9 AM–6 PM and Saturday 9 AM–2 PM; closed Sunday and Monday. Rated {RATING} stars from {COUNT} Google reviews.
 
 ## Key facts
-- Google category: ATV repair shop. Facebook category: Motorcycle Repair Shop.
+- ATV repair shop and motorcycle repair shop.
 - Services: engine rebuilds and overhauls; carburetor rebuilds, cleaning and jetting; tune-ups and oil changes; electrical troubleshooting and intermittent bog diagnosis; in-house dyno tuning; fuel programmer installs; exhaust work.
 - Machines: ATVs and quads, motorcycles and dirt bikes, side-by-sides, jet skis, golf carts, mowers, handheld equipment.
-- Also: service, parts and sales (shop sign); buy, sell and trade (Facebook bio).
+- Also: service, parts and sales; buy, sell and trade.
 - Customers report driving 3–4 hours for dyno tuning.
 - Payments: credit cards, debit cards, NFC mobile payments.
 - Accessibility: wheelchair-accessible entrance and parking; restroom.
-- Holiday hours (Thanksgiving, Black Friday) might differ; call ahead.
+- Holiday hours may vary; call ahead.
 - Facebook: {FB}
 - Google Maps: {GMAPS}
 
@@ -407,9 +407,10 @@ p404=p404.replace('src="assets/',f'src="/{REPO}/assets/').replace('href="assets/
 - [Services]({BASE}services.html): each service in detail, machines worked on, how a job works
 - [Dyno Tuning]({BASE}dyno.html): the in-house dyno and how a tuning session goes
 - [The Shop]({BASE}shop.html): showroom, amenities, payments and photo gallery
-- [Reviews]({BASE}reviews.html): rating breakdown and five-star Google reviews quoted verbatim
+- [Reviews]({BASE}reviews.html): rating breakdown and five-star Google reviews
 - [Visit]({BASE}visit.html): hours, map, directions, service request form and FAQ
 ''')
 (OUT/'.nojekyll').write_text('')
 (OUT/'README.md').write_text(f'# {NAME} — demo website\n\nDesign preview by RGWebD. Live: {BASE}\n\nStatic site generated by `generator/build.py` (photo processing in `generator/process.py`).\n')
 print('built',[p[0] for p in PAGES])
+import subprocess, sys; subprocess.run([sys.executable,str(GEN/'qa_labels.py'),str(OUT)],check=True)  # fail on source labels/caveats
